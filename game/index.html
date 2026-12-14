@@ -140,7 +140,7 @@ function demo(s){coins=168;caught=5;combo=3;rod=2;bait=2;
 }
 if(shot)demo(shot);
 function frame(){t++;
- if(!shot&&day>0)day-=1/60;
+ if(!shot&&day>0&&!document.hidden)day-=1/60;
  if(charging)power=Math.min(1,power+.016);else if(state==='aim')power=Math.max(0,power-.01);
  if(state==='fly'){bob.x+=bob.vx;bob.y+=bob.vy;bob.vy+=.32;if(bob.y>=452){bob.y=452;land()}}
  if(state==='wait'){bob.y=452+Math.sin(t/12)*3;if(t>=biteAt){state='bite';biteAt=t+55;beep(1200,.12,'square',.05);msg='It dips — press SPACE to hook!';splash(bob.x,bob.y)}}
